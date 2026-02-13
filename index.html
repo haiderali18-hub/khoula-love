@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Future Mrs ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    max-width: 420px;
+    position: relative;
+    animation: fadeIn 1.5s ease;
+}
+
+h1 {
+    color: #ff4b6e;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+.yes {
+    background-color: #ff4b6e;
+    color: white;
+}
+
+.yes:hover {
+    background-color: #ff2e5f;
+    transform: scale(1.1);
+}
+
+.no {
+    background-color: #ddd;
+    position: absolute;
+}
+
+.futureMrs {
+    font-size: 22px;
+    color: #ff4b6e;
+    font-weight: bold;
+    display: none;
+    margin-top: 15px;
+}
+
+.loveLetter {
+    display: none;
+    margin-top: 15px;
+    font-size: 15px;
+    color: #444;
+    animation: fadeIn 2s ease forwards;
+}
+
+.heart {
+    position: fixed;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(0) scale(1);}
+    100% {transform: translateY(-100vh) scale(0.5);}
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Khoula 💖</h1>
+    <div class="subtitle">My Sweet Motoo 🎀</div>
+
+    <div class="question">
+        Are you made of stardust? ✨<br>
+        Because you light up my entire universe.<br><br>
+        Will you be my Valentine? 💘
+    </div>
+
+    <button class="yes" onclick="sayYes()">YES 😍</button>
+    <button class="no" onmouseover="moveButton(this)">No 🙈</button>
+
+    <div class="futureMrs" id="futureMrs">
+        💍 Future Mrs. Khoula 💍
+    </div>
+
+    <div class="loveLetter" id="loveLetter">
+        My Motoo 🤍<br><br>
+        You are my peace, my happiness, and my favorite notification.<br>
+        I don’t just want today with you…<br>
+        I want forever.<br><br>
+        Forever yours ❤️
+    </div>
+</div>
+
+<audio id="bgMusic">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-piano-110624.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function sayYes() {
+    document.getElementById("futureMrs").style.display = "block";
+    document.getElementById("loveLetter").style.display = "block";
+    document.getElementById("bgMusic").play();
+    createHearts();
+}
+
+function moveButton(button) {
+    button.style.top = Math.random() * 300 + "px";
+    button.style.left = Math.random() * 300 + "px";
+}
+
+function createHearts() {
+    for(let i=0; i<60; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }
+}
+</script>
+
+</body>
+</html>
